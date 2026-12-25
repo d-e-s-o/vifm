@@ -298,6 +298,11 @@ update_file_stats(fswatch_t *w, const struct inotify_event *e, time_t now)
 	return 1;
 }
 
+int
+fswatch_get_fd(const fswatch_t *w)
+{
+	return (w == NULL ? -1 : w->fd);
+}
 #else
 
 #include "filemon.h"
@@ -360,6 +365,14 @@ fswatch_poll(fswatch_t *w)
 	w->filemon = filemon;
 
 	return (changed ? FSWS_UPDATED : FSWS_UNCHANGED);
+}
+
+
+int
+fswatch_get_fd(const fswatch_t *w)
+{
+	(void)w;
+	return -1;
 }
 
 #endif

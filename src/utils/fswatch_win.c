@@ -134,5 +134,12 @@ get_dir_mtime(const wchar_t dir_path[], FILETIME *ft)
 	return error;
 }
 
+int
+fswatch_get_fd(const fswatch_t *w)
+{
+	(void)w;
+	return -1;
+}
+
 /* vim: set tabstop=2 softtabstop=2 shiftwidth=2 noexpandtab cinoptions-=(0 : */
 /* vim: set cinoptions+=t0 filetype=c : */

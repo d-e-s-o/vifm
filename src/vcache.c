@@ -143,6 +143,21 @@ vcache_entry_size(void)
 }
 
 int
+vcache_has_pending_jobs(void)
+{
+	size_t i;
+	for(i = 0U; i < DA_SIZE(cache); ++i)
+	{
+		if(cache[i]->job != NULL)
+		{
+			return 1;
+		}
+	}
+
+	return 0;
+}
+
+int
 vcache_check(vcache_is_previewed_cb is_previewed)
 {
 	int changed = 0;

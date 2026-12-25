@@ -67,6 +67,11 @@ TSTATIC_DEFS(
 	size_t vcache_entry_size(void);
 )
 
+
+/* Returns non-zero if there are asynchronous jobs that are still running,
+ * zero otherwise. */
+int vcache_has_pending_jobs(void);
+
 #endif /* VIFM__VCACHE_H__ */
 
 /* vim: set tabstop=2 softtabstop=2 shiftwidth=2 noexpandtab cinoptions-=(0 : */

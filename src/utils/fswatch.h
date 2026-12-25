@@ -45,6 +45,11 @@ void fswatch_free(fswatch_t *w);
  * query.  Returns latest state. */
 FSWatchState fswatch_poll(fswatch_t *w);
 
+/* Returns the file descriptor that becomes readable when the watched path
+ * changes (suitable for poll()), or -1 if there is no such descriptor (e.g.
+ * stamp-based monitoring is used).  w can be NULL. */
+int fswatch_get_fd(const fswatch_t *w);
+
 #endif /* VIFM__UTILS__FSWATCH_H__ */
 
 /* vim: set tabstop=2 softtabstop=2 shiftwidth=2 noexpandtab cinoptions-=(0 : */
